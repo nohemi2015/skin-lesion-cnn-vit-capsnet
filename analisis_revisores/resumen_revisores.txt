@@ -1,0 +1,115 @@
+==============================================================================
+Full cohort: 7124 images, 5740 lesions
+Top-60 pairs: 10 cohort lesions flagged (12 images, 0 malignant) -> excluded
+Top-1000 pairs: 177 cohort lesions flagged (215 images, 15 malignant) -> excluded
+ CapsNet-R3 revised 0.871   0.858    0.884          -0.031       -0.043        -0.019                                             full cohort
+CapsNet-R3 original 0.473   0.464    0.482          -0.430       -0.444        -0.415                                             full cohort
+ CapsNet-R3 revised 0.871   0.858    0.884          -0.031       -0.043        -0.019     excluding top-60 candidates (10 lesions, 12 images)
+CapsNet-R3 original 0.473   0.464    0.483          -0.430       -0.445        -0.414     excluding top-60 candidates (10 lesions, 12 images)
+ CapsNet-R3 revised 0.871   0.857    0.884          -0.031       -0.043        -0.018 excluding top-1000 candidates (177 lesions, 215 images)
+CapsNet-R3 original 0.472   0.463    0.482          -0.429       -0.445        -0.415 excluding top-1000 candidates (177 lesions, 215 images)
+
+==============================================================================
+R2. LESION-LEVEL ANALYSIS (mean image score per lesion)
+==============================================================================
+Held-out cohort: 5740 lesions (412 malignant)
+ CapsNet-R3 revised 0.871   0.858    0.884          -0.031       -0.043        -0.019  held-out cohort, image level
+CapsNet-R3 original 0.473   0.464    0.482          -0.430       -0.444        -0.415  held-out cohort, image level
+ CapsNet-R3 revised 0.906   0.895    0.916          -0.022       -0.031        -0.013 held-out cohort, lesion level
+CapsNet-R3 original 0.465   0.455    0.475          -0.463       -0.476        -0.449 held-out cohort, lesion level
+
+Repeated splits: mean over seeds within split, then mean/SD/range across 5 splits
+pipe                                                                              
+EfficientNet-B1         0.873  0.020  0.845  0.895      0.879  0.020  0.847  0.894
+ViT frozen              0.875  0.031  0.831  0.916      0.879  0.029  0.833  0.912
+ViT fine-tuned          0.885  0.021  0.870  0.921      0.890  0.020  0.869  0.920
+CapsNet-R3 revised      0.838  0.024  0.813  0.877      0.843  0.026  0.810  0.882
+CapsNet-R3 original     0.532  0.069  0.421  0.588      0.532  0.078  0.406  0.593
+
+Per split, image level:
+pipe   EfficientNet-B1  ViT frozen  ViT fine-tuned  CapsNet-R3 revised  CapsNet-R3 original
+split                                                                                      
+3001             0.875       0.871           0.882               0.831                0.588
+3002             0.845       0.831           0.871               0.813                0.421
+3003             0.865       0.869           0.879               0.843                0.514
+3004             0.887       0.886           0.870               0.828                0.551
+3005             0.895       0.916           0.921               0.877                0.586
+
+Per split, lesion level:
+pipe   EfficientNet-B1  ViT frozen  ViT fine-tuned  CapsNet-R3 revised  CapsNet-R3 original
+split                                                                                      
+3001             0.888       0.879           0.895               0.838                0.591
+3002             0.847       0.833           0.869               0.810                0.406
+3003             0.872       0.879           0.888               0.851                0.513
+3004             0.892       0.892           0.876               0.837                0.559
+3005             0.894       0.912           0.920               0.882                0.593
+
+Splits with identical ranking of the five pipelines (image vs lesion level): 4 of 5
+Best pipeline per split (image / lesion): 3001: ViT fine-tuned / ViT fine-tuned; 3002: ViT fine-tuned / ViT fine-tuned; 3003: ViT fine-tuned / ViT fine-tuned; 3004: EfficientNet-B1 / ViT frozen; 3005: ViT fine-tuned / ViT fine-tuned
+
+==============================================================================
+R3. REPEATED SPLITS EXCLUDING ORIGINAL-VALIDATION LESIONS
+==============================================================================
+Test lesions of each repeated split that belonged to the original validation partition:
+ split  test_les  excl_les  img_kept
+  3001       260        33       264
+  3002       260        42       265
+  3003       260        30       271
+  3004       260        34       268
+  3005       260        36       257
+
+AUC per split after exclusion (mean over seeds):
+pipe   EfficientNet-B1  ViT frozen  ViT fine-tuned  CapsNet-R3 revised  CapsNet-R3 original
+split                                                                                      
+3001             0.871       0.870           0.881               0.839                0.580
+3002             0.846       0.830           0.877               0.827                0.434
+3003             0.868       0.879           0.892               0.858                0.510
+3004             0.883       0.881           0.871               0.829                0.548
+3005             0.890       0.916           0.924               0.873                0.568
+
+Summary across splits:
+pipe                                                                                                                       
+EfficientNet-B1             0.873          0.872        0.017                0.000     0.000     0.000                    0
+ViT frozen                  0.875          0.875        0.031                0.004    -0.016     0.026                    3
+ViT fine-tuned              0.885          0.889        0.021                0.018    -0.012     0.033                    1
+CapsNet-R3 revised          0.838          0.845        0.020               -0.026    -0.054    -0.010                    5
+CapsNet-R3 original         0.532          0.528        0.059               -0.343    -0.412    -0.291                    5
+
+==============================================================================
+
+==============================================================================
+R4. WHY IS THE COHORT AUC HIGHER? SUBGROUPS
+==============================================================================
+
+Original test partition: 299 images; malignant 129
+  share of images from single-image lesions: malignant 30.2%, benign 55.3%
+  benign reference standard: histo 50.6%, follow_up 39.4%, consensus 8.8%, confocal 1.2%
+
+Held-out cohort: 7124 images; malignant 562
+  share of images from single-image lesions: malignant 49.8%, benign 66.4%
+  benign reference standard: follow_up 49.6%, histo 38.5%, consensus 11.2%, confocal 0.7%
+
+set                                             cohort                                 test 2026                          
+pipeline                               EfficientNet-B1 ViT fine-tuned ViT frozen EfficientNet-B1 ViT fine-tuned ViT frozen
+subset                                                                                                                    
+all                                              0.903          0.908      0.903           0.859          0.846      0.844
+malignant vs benign-consensus/confocal           0.874          0.871      0.861           0.798          0.786      0.813
+malignant vs benign-follow_up                    0.996          0.995      0.997           0.996          0.993      0.998
+malignant vs benign-histo                        0.792          0.806      0.796           0.765          0.743      0.730
+multi-image lesions                              0.810          0.802      0.800           0.776          0.762      0.742
+single-image lesions                             0.949          0.957      0.954           0.929          0.914      0.929
+
+n per subset:
+      set                                 subset  n_images  n_malignant
+test 2026                                    all       299          129
+test 2026                   single-image lesions       133           39
+test 2026                    multi-image lesions       166           90
+test 2026              malignant vs benign-histo       215          129
+test 2026          malignant vs benign-follow_up       196          129
+test 2026 malignant vs benign-consensus/confocal       146          129
+   cohort                                    all      7124          562
+   cohort                   single-image lesions      4635          280
+   cohort                    multi-image lesions      2489          282
+   cohort              malignant vs benign-histo      3088          562
+   cohort          malignant vs benign-follow_up      3816          562
+   cohort malignant vs benign-consensus/confocal      1344          562

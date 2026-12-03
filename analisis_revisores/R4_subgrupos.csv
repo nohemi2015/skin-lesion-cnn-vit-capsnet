@@ -1,0 +1,37 @@
+set,pipeline,subset,auc,n_images,n_malignant
+test 2026,EfficientNet-B1,all,0.8593980848153215,299,129
+test 2026,EfficientNet-B1,single-image lesions,0.9286415711947626,133,39
+test 2026,EfficientNet-B1,multi-image lesions,0.7764035087719299,166,90
+test 2026,EfficientNet-B1,malignant vs benign-histo,0.764990084730485,215,129
+test 2026,EfficientNet-B1,malignant vs benign-follow_up,0.9962281615179915,196,129
+test 2026,EfficientNet-B1,malignant vs benign-consensus/confocal,0.797720018239854,146,129
+test 2026,ViT frozen,all,0.8436206110351117,299,129
+test 2026,ViT frozen,single-image lesions,0.9292416803055101,133,39
+test 2026,ViT frozen,multi-image lesions,0.7419005847953215,166,90
+test 2026,ViT frozen,malignant vs benign-histo,0.7297458085451596,215,129
+test 2026,ViT frozen,malignant vs benign-follow_up,0.9975702880944116,196,129
+test 2026,ViT frozen,malignant vs benign-consensus/confocal,0.8129502963976287,146,129
+test 2026,ViT fine-tuned,all,0.8460556315549475,299,129
+test 2026,ViT fine-tuned,single-image lesions,0.9140207310420078,133,39
+test 2026,ViT fine-tuned,multi-image lesions,0.7621929824561404,166,90
+test 2026,ViT fine-tuned,malignant vs benign-histo,0.743176491797368,215,129
+test 2026,ViT fine-tuned,malignant vs benign-follow_up,0.9934282077982182,196,129
+test 2026,ViT fine-tuned,malignant vs benign-consensus/confocal,0.7856817145462835,146,129
+cohort,EfficientNet-B1,all,0.9026996261230138,7124,562
+cohort,EfficientNet-B1,single-image lesions,0.9491215351812367,4635,280
+cohort,EfficientNet-B1,multi-image lesions,0.8097622972682021,2489,282
+cohort,EfficientNet-B1,malignant vs benign-histo,0.7915303618171726,3088,562
+cohort,EfficientNet-B1,malignant vs benign-follow_up,0.9959663113780575,3816,562
+cohort,EfficientNet-B1,malignant vs benign-consensus/confocal,0.8737018867581072,1344,562
+cohort,ViT frozen,all,0.9032068059277997,7124,562
+cohort,ViT frozen,single-image lesions,0.9544969657208464,4635,280
+cohort,ViT frozen,multi-image lesions,0.7996061853483596,2489,282
+cohort,ViT frozen,malignant vs benign-histo,0.7961082323902587,3088,562
+cohort,ViT frozen,malignant vs benign-follow_up,0.9965717529151092,3816,562
+cohort,ViT frozen,malignant vs benign-consensus/confocal,0.8606511272310255,1344,562
+cohort,ViT fine-tuned,all,0.9077835993062614,7124,562
+cohort,ViT fine-tuned,single-image lesions,0.9573170411677874,4635,280
+cohort,ViT fine-tuned,multi-image lesions,0.8015421595375127,2489,282
+cohort,ViT fine-tuned,malignant vs benign-histo,0.8063288419652693,3088,562
+cohort,ViT fine-tuned,malignant vs benign-follow_up,0.9953881015864405,3816,562
+cohort,ViT fine-tuned,malignant vs benign-consensus/confocal,0.8709673162162901,1344,562
